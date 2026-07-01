@@ -60,7 +60,7 @@
   .field label .unit{color:var(--ink-faint);}
   .field input[type=number]{
     width:100%; background: var(--bg); border: 1px solid var(--panel-line); color: var(--ink);
-    font-family:'JetBrains Mono', monospace; font-size: 15px; padding: 9px 10px; border-radius: 4px;
+    font-family:'JetBrains Mono', monospace; font-size: 16px; padding: 11px 10px; border-radius: 4px;
     outline:none; transition: border-color 0.15s;
   }
   .field input[type=number]:focus{ border-color: var(--accent); }
@@ -76,17 +76,17 @@
   .limits-box div{ display:flex; justify-content:space-between; }
   .limits-box b{ color: var(--ink); font-family:'JetBrains Mono', monospace; }
 
-  .toggle-row{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  .toggle-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
   .toggle-row label{ font-size:12.5px; color:var(--ink-dim); }
-  .switch{ position:relative; width:38px; height:22px; flex-shrink:0; }
+  .switch{ position:relative; width:44px; height:26px; flex-shrink:0; }
   .switch input{ opacity:0; width:0; height:0; }
-  .slider{ position:absolute; cursor:pointer; inset:0; background: var(--panel-line); border-radius: 22px; transition: .15s; }
+  .slider{ position:absolute; cursor:pointer; inset:0; background: var(--panel-line); border-radius: 26px; transition: .15s; }
   .slider:before{
-    content:""; position:absolute; height:16px; width:16px; left:3px; top:3px; background: var(--ink-dim);
+    content:""; position:absolute; height:20px; width:20px; left:3px; top:3px; background: var(--ink-dim);
     border-radius:50%; transition:.15s;
   }
   .switch input:checked + .slider{ background: var(--accent-dim); }
-  .switch input:checked + .slider:before{ background: var(--accent); transform: translateX(16px); }
+  .switch input:checked + .slider:before{ background: var(--accent); transform: translateX(18px); }
 
   .divider{ height:1px; background: var(--panel-line); margin: 20px 0; }
 
@@ -94,8 +94,9 @@
   .drawing-panel{ background: var(--panel); border: 1px solid var(--panel-line); border-radius: 6px; padding: 20px; }
   .drawing-panel svg{width:100%; height:auto; display:block;}
 
-  .results{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
-  @media (max-width: 700px){ .results{grid-template-columns:1fr;} }
+  .results{ display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; }
+  @media (max-width: 900px){ .results{grid-template-columns:1fr 1fr;} }
+  @media (max-width: 500px){ .results{grid-template-columns:1fr;} }
   .result-card{
     background: var(--panel); border: 1px solid var(--panel-line); border-left: 3px solid var(--accent);
     border-radius: 6px; padding: 16px 18px;
@@ -109,7 +110,7 @@
   .result-card .rnote{ font-size:11.5px; color: var(--ink-faint); margin-top:8px; line-height:1.5; }
 
   .table-panel{ background: var(--panel); border: 1px solid var(--panel-line); border-radius: 6px; padding: 20px; overflow-x:auto; }
-  table{ width:100%; border-collapse: collapse; font-size:13px; min-width: 620px; }
+  table{ width:100%; border-collapse: collapse; font-size:13px; min-width: 700px; }
   thead th{
     text-align:left; font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:0.5px; text-transform:uppercase;
     color: var(--ink-faint); font-weight:500; padding: 8px 10px; border-bottom: 1px solid var(--panel-line);
@@ -136,6 +137,51 @@
   .part-stroke{stroke:#3a4d5c; stroke-width:1.5;}
   .arm-fill{fill: var(--accent-dim);}
   .arm-stroke{stroke: var(--accent); stroke-width:1.5;}
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 640px){
+    .wrap{ padding: 16px 12px 40px; }
+    header{ padding-bottom:14px; margin-bottom:18px; }
+    .brand-mark{ width:34px; height:34px; }
+    .brand-mark svg{ width:18px; height:18px; }
+    h1{ font-size:18px; }
+    .tagline{ font-size:12px; }
+    .badge{ font-size:10px; }
+
+    .grid{ gap:14px; }
+    .panel, .drawing-panel, .table-panel{ padding:16px; }
+    .section-label{ font-size:10px; margin-bottom:12px; }
+    .panel .section-label:not(:first-child){ margin-top:18px; }
+
+    .results{ gap:10px; }
+    .result-card{ padding:14px 14px; }
+    .result-card .rvalue{ font-size:24px; }
+
+    .limits-box{ font-size:12px; line-height:1.7; }
+
+    /* Table becomes a stack of cards: one per row, labels via data-label */
+    .table-panel{ overflow-x: visible; padding:14px; }
+    table{ min-width: 0; }
+    thead{ display:none; }
+    tbody tr{
+      display:block; border:1px solid var(--panel-line); border-radius:6px;
+      margin-bottom:10px; overflow:hidden;
+    }
+    tbody tr:last-child{ margin-bottom:0; }
+    tbody tr.selected{ border-color: var(--accent); }
+    tbody tr.selected td:first-child{ box-shadow:none; }
+    tbody td{
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      padding: 9px 12px; border-bottom: 1px solid var(--panel-line); border-radius:0;
+    }
+    tbody td:last-child{ border-bottom:none; }
+    tbody td::before{
+      content: attr(data-label);
+      font-family:'Inter', sans-serif; font-size:11.5px; color: var(--ink-faint); font-weight:500;
+    }
+    tbody tr.infeasible td{ display:block; padding:12px; }
+    tbody tr.infeasible td::before{ content:none; }
+  }
 </style>
 </head>
 <body>
@@ -166,6 +212,11 @@
         <label>Productlengte <span class="unit">(mm)</span></label>
         <input type="number" id="lengte" value="4000" min="1">
       </div>
+      <div class="field">
+        <label>Gewicht pakket <span class="unit">(kg)</span></label>
+        <input type="number" id="gewicht" value="800" min="0" step="10">
+        <div class="hint">Draagvermogen per draagarm = (gewicht ÷ lengte) × hartafstand — bij aanname van een gelijkmatig verdeelde last.</div>
+      </div>
 
       <div class="section-label">Systeemgrenzen</div>
       <div class="limits-box">
@@ -185,6 +236,18 @@
       <div class="field">
         <input type="number" id="maxHart" value="2000" min="600" max="2500" step="50" disabled>
         <div class="hint">Alleen invullen als dit specifieke product minder mag overspannen dan de systeemgrens van 2500 mm.</div>
+      </div>
+
+      <div class="toggle-row">
+        <label for="maxCapToggle">Max. draagvermogen per draagarm</label>
+        <label class="switch">
+          <input type="checkbox" id="maxCapToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="field">
+        <input type="number" id="maxCap" value="500" min="1" step="10" disabled>
+        <div class="hint">Belastbaarheid van één draagarm <span class="unit">(kg)</span>, volgens de specificatie van de gekozen arm.</div>
       </div>
 
       <div class="divider"></div>
@@ -213,6 +276,11 @@
           <div class="rvalue" id="outOverhang">— <span class="u">mm</span></div>
           <div class="rnote"><span id="outOverhangPct">—</span>% van de hartafstand</div>
         </div>
+        <div class="result-card">
+          <div class="rlabel">Draagvermogen per draagarm</div>
+          <div class="rvalue" id="outCap">— <span class="u">kg</span></div>
+          <div class="rnote">(gewicht ÷ lengte) × hartafstand — bij 2 armen: gewicht ÷ 2</div>
+        </div>
       </div>
 
       <div class="table-panel">
@@ -224,12 +292,13 @@
               <th>Hartafstand</th>
               <th>Uitkraging (elke zijde)</th>
               <th>% uitkraging</th>
+              <th>Draagvermogen/arm</th>
               <th>Status</th>
             </tr>
           </thead>
           <tbody id="resultsBody"></tbody>
         </table>
-        <div class="hint" style="margin-top:12px;">Per kolomaantal wordt de grootst mogelijke hartafstand getoond (stappen van 50 mm) binnen 600–2500 mm, met een uitkraging van minimaal 50 mm en maximaal de helft van de hartafstand. Klik een rij om 'm te selecteren.</div>
+        <div class="hint" style="margin-top:12px;">Per kolomaantal wordt de kleinst mogelijke hartafstand getoond (stappen van 50 mm) die nog binnen 600–2500 mm valt — dat komt overeen met een uitkraging zo dicht mogelijk bij het maximum van 50% van de hartafstand, wat gunstiger is voor de doorbuiging en de belasting per arm. Draagvermogen per draagarm = (gewicht ÷ lengte) × hartafstand, behalve bij 2 draagarmen: dan gewicht ÷ 2. Klik een rij om 'm te selecteren.</div>
       </div>
 
       <div class="drawing-panel">
@@ -260,16 +329,24 @@
     $('maxHart').disabled = !e.target.checked;
     calculate();
   });
+  $('maxCapToggle').addEventListener('change', (e)=>{
+    $('maxCap').disabled = !e.target.checked;
+    calculate();
+  });
 
-  ['lengte','maxHart'].forEach(id=>{
+  ['lengte','gewicht','maxHart','maxCap'].forEach(id=>{
     $(id).addEventListener('input', calculate);
   });
 
   function calculate(){
     const L = Math.max(1, parseFloat($('lengte').value) || 0);
+    const gewicht = Math.max(0, parseFloat($('gewicht').value) || 0);
     const useMax = $('maxToggle').checked;
     const extraMax = useMax ? Math.max(LIMITS.hartMin, parseFloat($('maxHart').value) || LIMITS.hartMax) : null;
     const effectiveMax = extraMax ? Math.min(LIMITS.hartMax, extraMax) : LIMITS.hartMax;
+    const useCap = $('maxCapToggle').checked;
+    const maxCap = useCap ? Math.max(0, parseFloat($('maxCap').value) || 0) : null;
+    const wPerMm = gewicht / L; // kg per mm
 
     // For each n (>=2 columns / draagarmen), find the largest 50mm-multiple
     // hartafstand s such that:
@@ -282,19 +359,21 @@
       const lower = Math.max(LIMITS.hartMin, lowerFromOverhangCap);
       const upper = Math.min(effectiveMax, upperFromOverhangMin);
 
-      let s=null, o=null, pct=null, ok=false;
+      let s=null, o=null, pct=null, cap=null, ok=false;
       if(upper >= lower){
-        const sCandidate = Math.floor(upper / LIMITS.step) * LIMITS.step;
-        if(sCandidate >= lower - 1e-6 && sCandidate >= LIMITS.hartMin){
+        // Favor maximum allowed overhang (more favorable load distribution / lower deflection):
+        // pick the smallest 50mm-step that still clears the lower bound (o = s/2 boundary).
+        const sCandidate = Math.ceil(lower / LIMITS.step) * LIMITS.step;
+        if(sCandidate <= upper + 1e-6 && sCandidate >= LIMITS.hartMin){
           s = sCandidate;
           o = (L - (n-1)*s) / 2;
           pct = o / s;
-          ok = o >= LIMITS.overhangMin - 1e-6 && pct <= 0.5001 && s >= LIMITS.hartMin && s <= effectiveMax;
+          cap = (n === 2) ? (gewicht / 2) : (wPerMm * s);
+          ok = o >= LIMITS.overhangMin - 1e-6 && pct <= 0.5001 && s >= LIMITS.hartMin && s <= effectiveMax
+               && (maxCap === null || cap <= maxCap);
         }
       }
-      rows.push({ n, s, o, pct, ok });
-      // stop scanning further once hartafstand would drop to the absolute floor with no feasible row for a while
-      if(s===null && n>3 && rows.slice(-3).every(r=>r.s===null)) break;
+      rows.push({ n, s, o, pct, cap, ok });
     }
 
     renderTable(rows);
@@ -310,12 +389,14 @@
       $('outN').textContent = sel.n;
       $('outOverhang').innerHTML = Math.round(sel.o).toLocaleString('nl-NL') + ' <span class="u">mm</span>';
       $('outOverhangPct').textContent = Math.round(sel.pct*100);
+      $('outCap').innerHTML = Math.round(sel.cap).toLocaleString('nl-NL') + ' <span class="u">kg</span>';
       drawDiagram({ L, n: sel.n, s: sel.s, o: sel.o });
     } else {
       $('outHorizontal').innerHTML = '— <span class="u">mm</span>';
       $('outN').textContent = '—';
       $('outOverhang').innerHTML = '— <span class="u">mm</span>';
       $('outOverhangPct').textContent = '—';
+      $('outCap').innerHTML = '— <span class="u">kg</span>';
     }
   }
 
@@ -323,18 +404,19 @@
     const body = $('resultsBody');
     body.innerHTML = rows.map(r=>{
       if(r.s === null){
-        return `<tr class="infeasible"><td>${r.n}</td><td colspan="4">Geen geldige configuratie binnen 600–2500 mm / min. 50 mm uitkraging.</td></tr>`;
+        return `<tr class="infeasible"><td>Kolommen: ${r.n}</td><td colspan="5">Geen geldige configuratie binnen 600–2500 mm / min. 50 mm uitkraging.</td></tr>`;
       }
       const statusHtml = r.ok
         ? `<span class="status ok-text"><span class="dot ok"></span>OK</span>`
         : `<span class="status bad-text"><span class="dot bad"></span>Buiten grens</span>`;
       const selected = r.n === state.selectedN ? ' selected' : '';
       return `<tr class="${selected.trim()}" data-n="${r.n}">
-        <td>${r.n}</td>
-        <td>${Math.round(r.s).toLocaleString('nl-NL')} mm</td>
-        <td>${Math.round(r.o).toLocaleString('nl-NL')} mm</td>
-        <td>${Math.round(r.pct*100)}%</td>
-        <td>${statusHtml}</td>
+        <td data-label="Kolommen">${r.n}</td>
+        <td data-label="Hartafstand">${Math.round(r.s).toLocaleString('nl-NL')} mm</td>
+        <td data-label="Uitkraging">${Math.round(r.o).toLocaleString('nl-NL')} mm</td>
+        <td data-label="% uitkraging">${Math.round(r.pct*100)}%</td>
+        <td data-label="Draagvermogen/arm">${Math.round(r.cap).toLocaleString('nl-NL')} kg</td>
+        <td data-label="Status">${statusHtml}</td>
       </tr>`;
     }).join('');
 
